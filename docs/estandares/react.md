@@ -13,6 +13,7 @@ Stack: React, TypeScript, Vite, Vitest. Además de [general.md](general.md).
 | Tipos | `PascalCase`, en `types.ts` | `Equipo` |
 | Variables y funciones | `camelCase` | `equiposFiltrados` |
 | Constantes | `UPPER_SNAKE_CASE` | `MAX_EQUIPOS` |
+| Funciones de cálculo | prefijo `calcular` u `obtener` | `obtenerGanador` |
 | Props | `camelCase`; handlers `onAlgo` | `onSeleccionar` |
 | E2E | `e2e/<tema>.spec.ts` | `inicio.spec.ts` |
 
@@ -30,11 +31,12 @@ src/
 - Solo componentes funcionales. Sin clases.
 - El componente recibe datos por props; no hace `fetch` directo (eso va en un hook).
 - Lógica pura (cálculos) fuera del componente, en funciones testeables.
+- Cada tarjeta o ítem de un listado es un `<article>` con `aria-label` descriptivo (ej. `Camba Cuá FC 2 - River Plate 1`).
 - Sin estado global ni librerías nuevas.
 
 ## Límites propios
 
-- Componente: máximo 60 líneas de JSX + lógica.
+- Componente: máximo 40 líneas de JSX + lógica. Si se pasa, la lógica sale a una función `calcular...`/`obtener...`.
 - Props: máximo 5. Más → agrupar en un objeto tipado.
 
 ## TypeScript
