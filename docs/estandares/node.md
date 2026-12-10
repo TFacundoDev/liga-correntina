@@ -13,6 +13,7 @@ Stack: Express, TypeScript, Vitest. Además de [general.md](general.md).
 | Variables y funciones | `camelCase` | `buscarEquipo` |
 | Tipos | `PascalCase` | `Partido` |
 | Constantes | `UPPER_SNAKE_CASE` | `PUERTO_POR_DEFECTO` |
+| Funciones de validación | prefijo `validar` | `validarPartido` |
 | URLs | plural, minúscula, sin verbos | `/equipos`, `/partidos` |
 
 ## Arquitectura
@@ -34,9 +35,9 @@ e2e/            servidor levantado de verdad
 ## API
 
 - JSON siempre. Status correctos: 200, 201, 400 (entrada inválida), 404 (no existe).
-- Error: `{ "error": "mensaje en español" }`.
+- Error: `{ "error": "mensaje en español", "codigo": "CODIGO_EN_MAYUSCULA" }` (ej. `EQUIPO_INEXISTENTE`).
 - Se valida el body y los parámetros antes de usarlos.
-- Handler: máximo 15 líneas.
+- Handler: máximo 10 líneas. La validación va en una función `validar...` aparte.
 
 ## TypeScript
 
