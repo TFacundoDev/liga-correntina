@@ -24,3 +24,10 @@ Los datos se guardan en memoria.
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev` (puerto 3000)
+
+## Implementado
+
+- `POST /partidos`: carga un partido con su resultado y responde `201` con el `id` generado. Equipo inexistente → `400 EQUIPO_INEXISTENTE`; goles o fecha inválidos → `400 PARTIDO_INVALIDO`.
+- `GET /equipos/{id}/partidos`: partidos del equipo (local o visitante, incluidos los sin jugar), ordenados por fecha. Equipo inexistente → `404 EQUIPO_INEXISTENTE`.
+- Probar: `npm run dev` y `curl.exe http://localhost:3000/equipos/river/partidos`. Tests: `npm test` y `npm run e2e`.
+- Spec: `specs/resultados-partidos/`.
