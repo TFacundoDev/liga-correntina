@@ -10,3 +10,10 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev`
+
+## Implementado
+
+- `TarjetaPartido` muestra cada partido en una tarjeta (`<article>` con el resultado como `aria-label`): fecha, equipos, marcador y una leyenda.
+- El ganador aparece en negrita con "Ganó <equipo>"; un empate dice "Empate"; un partido sin jugar muestra "vs" y "Por jugar".
+- Probar: `npm run dev` y abrir la portada: las 12 tarjetas están debajo de la lista de equipos. Tests: `npm test` y `npm run e2e`.
+- Spec: `specs/tarjeta-partido/`.
