@@ -31,3 +31,10 @@
 - **Tests por rol** (`react.md`): CA-3 usa `container.querySelector('strong')` y CA-2 usa `getByText(..., { selector: 'strong' })`. Los dos buscan por etiqueta HTML, no por rol. Lo mismo pasa en la E2E de HU-2 con `locator('strong')`.
 - **La lógica para saber si un partido "tiene resultado" está repetida y es inconsistente**: aparece en tres lugares (`obtenerGanador`, `obtenerLeyenda` y `hayResultado`) y no chequea siempre lo mismo. Habría que sacarla a una sola función, por ejemplo `obtenerHayResultado` o `esJugado`.
 - **Cantidad de E2E**: hay 2 y `general.md` pide uno por tarea (ver arriba).
+
+## Comentarios para la clase
+
+- El revisor encontró un bug latente que no detectaron ni los tests ni la prueba a mano: si un partido tuviera un solo gol en `null`, la tarjeta mostraría "2 - null", porque tres funciones deciden de forma distinta si el partido tiene resultado. Es un buen ejemplo de para qué sirve revisar con contexto limpio.
+- En el rojo, los tests fallaban primero por error de import (el componente no existía). Hubo que crear un esqueleto vacío para que fallaran por falta de funcionalidad, como pide la regla.
+- Se repite la contradicción de Node: la skill pide un E2E por historia y `general.md` pide uno por tarea.
+- Algunas observaciones del revisor vienen de no tener todo el repo (los tests ya existentes, `types.ts`). Conviene pasarle también los archivos que ya estaban.
