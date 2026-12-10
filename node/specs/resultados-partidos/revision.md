@@ -30,3 +30,9 @@
 - **Arquitectura:** `node.md` pide los handlers en `<recurso>.routes.ts` y acá están en `app.ts`. Está justificado por el README y por la regla de un archivo de código por tarea, pero es una desviación del estándar del módulo.
 - **README:** el bullet de `PARTIDO_INVALIDO` no menciona el caso local igual a visitante.
 - **No verificable:** `src/data/*.json` no está entre los archivos recibidos, así que no pude comprobar que los datos sean inventados.
+
+## Comentarios para la clase
+
+- En el verde falló CA-3 porque CA-1 cargaba un partido de River y los tests comparten los datos en memoria. La regla de no cambiar un test para que pase obligó a frenar, corregir la spec (CA-1 pasó a Curupay - Alvear) y recién ahí ajustar el test.
+- Hay una contradicción en el repo: la skill y la plantilla de tasks piden un E2E por historia, pero `general.md` y el README del módulo piden uno solo por tarea. Seguí la skill.
+- El límite de 4 criterios dejó la validación de goles sin test. Para un proyecto real subiría ese límite o partiría la tarea en dos.
